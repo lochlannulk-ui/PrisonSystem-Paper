@@ -1,0 +1,32 @@
+name: PrisonSystem
+version: '${version}'
+main: com.lochlan.prison.PrisonPlugin
+api-version: '1.21'
+authors: [Lochlan]
+description: Prison builder, guard tools (taser, cuffs), and lockdown system
+commands:
+  prison:
+    description: Main prison command
+    usage: /prison <build|guard|tools|lockdown|status>
+    permission: prison.use
+    aliases: [pr]
+permissions:
+  prison.use:
+    description: Allows using /prison
+    default: true
+  prison.build:
+    description: Allows building the prison structure
+    default: op
+  prison.guard:
+    description: Allows becoming a guard and receiving tools
+    default: op
+  prison.lockdown:
+    description: Allows toggling prison lockdown
+    default: op
+  prison.admin:
+    description: Full admin access
+    default: op
+    children:
+      prison.build: true
+      prison.guard: true
+      prison.lockdown: true
